@@ -62,3 +62,5 @@ FROM (
       AND TRIM(resolution_description) <> ''
     GROUP BY MD5(LOWER(TRIM(resolution_description)))
 ) AS x;
+INSERT INTO Dim_Res_Category (Category_Key, resolution_description, category)
+VALUES (-1, 'No Resolution Text', 'No Resolution Text');

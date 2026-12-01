@@ -5,17 +5,15 @@ CREATE TABLE Fact_Service_Request (
     ID                  BIGINT PRIMARY KEY NOT NULL,
     Created_Time        TIME NOT NULL,
     Close_Time          TIME NULL,
-	Created_Hour        TINYINT NULL,
     status              VARCHAR(100),
     Resolution_Hours    DECIMAL(12,2),
-    Resolution_Category VARCHAR(100),
     agency_key          INT NOT NULL,
     channel_key         INT NOT NULL,
     city_key            INT NOT NULL,
     complaint_key       INT NOT NULL,
     date_key            INT NOT NULL,
     location_key        INT NULL,
-    Category_Key        INT NULL
+    Category_Key        INT NOT NULL
 );
 
 INSERT INTO Fact_Service_Request
@@ -23,25 +21,23 @@ SELECT
     c.ID,
     c.Created_Time,
     c.Closed_Time,
-	c.Created_Hour,
     c.status,
     c.Resolution_Hours,
-    COALESCE(cat.category, 'No Resolution Text'), 
     a.agency_key,
     ch.channel_key,
     ci.city_key,
     cp.complaint_key,
     d.date_key,
     l.Location_Key,
-    cat.category_key
+	COALESCE(cat.category_key, -1)
 FROM nyc_311_2024_clean c
-JOIN dim_date      d  ON d.Created_Date = c.Created_Date AND d.Closed_Date <=> c.Closed_Date
+JOIN dim_date      d  ON d.Created_Date = c.Created_Date AND d.Closed_Date <=> c.Closed_Date  AND d.Created_Hour = c.Created_Hour 
 JOIN dim_agency    a  ON a.agency = c.agency AND a.agency_name = c.agency_name
 JOIN dim_channel   ch ON ch.channel = c.open_data_channel_type
 JOIN dim_city      ci ON ci.community_board = c.community_board AND ci.borough = c.borough
 JOIN dim_complaint cp ON cp.complaint_type = c.complaint_type AND cp.descriptor = c.descriptor
 LEFT JOIN dim_location l  ON l.location_type = c.location_type AND l.latitude  = c.latitude AND l.longitude = c.longitude
-LEFT JOIN dim_res_category cat ON cat.resolution_description = c.resolution_description
+LEFT JOIN dim_res_category cat ON LOWER(TRIM(cat.resolution_description)) = LOWER(TRIM(c.resolution_description))
 WHERE c.ID IS NOT NULL AND c.Created_Date IS NOT NULL;
 /*
 SELECT

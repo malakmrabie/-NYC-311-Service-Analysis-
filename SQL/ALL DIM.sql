@@ -1,5 +1,5 @@
 USE nyc_311_service;
-
+DROP TABLE IF EXISTS Dim_Agency ;
 CREATE TABLE Dim_Agency (
     agency_key  INT AUTO_INCREMENT PRIMARY KEY,
     agency      VARCHAR(100) NOT NULL,
@@ -47,20 +47,24 @@ SELECT DISTINCT community_board, borough FROM nyc_311_2024_clean;
 
 #---------------------------------------------------------------------
 
-CREATE TABLE  Dim_Date (
+DROP TABLE IF EXISTS Dim_Date;  -- بعد ما تمسحي الـ fact الأول
+
+CREATE TABLE Dim_Date (
     date_key           INT AUTO_INCREMENT PRIMARY KEY,
     Created_Date       DATE NOT NULL,
     Closed_Date        DATE NULL,
+    Created_Hour       TINYINT NOT NULL,
     Created_Day_Name   VARCHAR(20),
     Created_Month_Name VARCHAR(20),
     Month_Number       TINYINT,
     Day_Type           VARCHAR(10),
-    UNIQUE KEY uq_date (Created_Date, Closed_Date)
+    UNIQUE KEY uq_date (Created_Date, Closed_Date, Created_Hour)
 );
 
 INSERT INTO Dim_Date (
     Created_Date,
     Closed_Date,
+    Created_Hour,
     Created_Day_Name,
     Created_Month_Name,
     Month_Number,
@@ -69,6 +73,7 @@ INSERT INTO Dim_Date (
 SELECT DISTINCT
     Created_Date,
     Closed_Date,
+    HOUR(Created_Time),
     Created_Day_Name,
     Created_Month_Name,
     Created_Month,
@@ -79,7 +84,7 @@ SELECT DISTINCT
     END
 FROM nyc_311_2024_clean
 WHERE Created_Date IS NOT NULL
-ORDER BY Created_Date, Closed_Date;
+ORDER BY Created_Date, Closed_Date, HOUR(Created_Time);
 
 #---------------------------------------------------------------------
 

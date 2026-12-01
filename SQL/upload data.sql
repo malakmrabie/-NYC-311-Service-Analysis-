@@ -48,7 +48,7 @@ CREATE TABLE nyc_311_2024_all_months (
 );
 
 LOAD DATA LOCAL INFILE
-'C:/NYC 311 Service Request/NYC_311_2024_ALL_MONTHS.csv'
+"C:/NYC 311 Service Request/Row Data/NYC_311_2024_ALL_MONTHS.csv"
 
 INTO TABLE nyc_311_2024_all_months
 
