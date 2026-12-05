@@ -214,8 +214,9 @@ GROUP BY period;
 
 CREATE OR REPLACE VIEW vw_311 AS
 SELECT
-    f.ID, f.status, f.Resolution_Hours, f.Resolution_Category,
-    f.Created_Time, f.Close_Time,
+    f.ID, f.status, f.Resolution_Hours,
+    rc.category                        AS Resolution_Category,
+    f.Created_Time,
     HOUR(f.Created_Time)               AS created_hour,
     d.Created_Date, d.Closed_Date, d.Created_Day_Name,
     d.Created_Month_Name, d.Month_Number,
@@ -230,14 +231,13 @@ SELECT
     l.location_type,
     (f.status = 'Closed' AND f.Resolution_Hours IS NOT NULL AND f.Resolution_Hours >= 0) AS is_valid_closed
 FROM fact_service_request f
-LEFT JOIN dim_date      d  ON d.date_key        = f.date_key
-LEFT JOIN dim_agency    a  ON a.agency_key      = f.agency_key
-LEFT JOIN dim_channel   ch ON ch.channel_key    = f.channel_key
-LEFT JOIN dim_city      c  ON c.city_key        = f.city_key
-LEFT JOIN dim_complaint cp ON cp.complaint_key  = f.complaint_key
-LEFT JOIN dim_location  l  ON l.Location_Key    = f.location_key;
-
-
+LEFT JOIN dim_date         d  ON d.date_key        = f.date_key
+LEFT JOIN dim_agency       a  ON a.agency_key      = f.agency_key
+LEFT JOIN dim_channel      ch ON ch.channel_key    = f.channel_key
+LEFT JOIN dim_city         c  ON c.city_key        = f.city_key
+LEFT JOIN dim_complaint    cp ON cp.complaint_key  = f.complaint_key
+LEFT JOIN dim_location     l  ON l.Location_Key    = f.location_key
+LEFT JOIN dim_res_category rc ON rc.Category_Key   = f.Category_Key;
 
 -- 03 Borough analysis
 
@@ -307,6 +307,7 @@ SELECT borough, COUNT(*) AS requests,
 FROM vw_311
 GROUP BY borough
 ORDER BY closure_rate_pct DESC;
+
 
 -- Q24. Monthly request volume and MoM change within each borough
 WITH m AS (
