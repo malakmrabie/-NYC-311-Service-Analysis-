@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS nyc_311_service.t_311;
 CREATE TABLE nyc_311_service.t_311 AS
 SELECT * FROM nyc_311_service.vw_311;
 
