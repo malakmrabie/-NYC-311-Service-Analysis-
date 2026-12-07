@@ -1,4 +1,5 @@
 USE nyc_311_service;
+
 DROP TABLE IF EXISTS Dim_Agency ;
 CREATE TABLE Dim_Agency (
     agency_key  INT AUTO_INCREMENT PRIMARY KEY,
@@ -11,7 +12,7 @@ SELECT DISTINCT agency, agency_name FROM nyc_311_2024_clean;
 -- SELECT COUNT(*) AS Agencies FROM Dim_Agency;
 
 #---------------------------------------------------------------------
-
+DROP TABLE IF EXISTS Dim_Channel ;
 CREATE TABLE Dim_Channel (
     channel_key INT AUTO_INCREMENT PRIMARY KEY,
     channel     VARCHAR(100) NOT NULL,
@@ -22,7 +23,7 @@ SELECT DISTINCT open_data_channel_type FROM nyc_311_2024_clean;
 -- SELECT COUNT(*) AS Channels FROM Dim_Channel;
 
 #---------------------------------------------------------------------
-
+DROP TABLE IF EXISTS Dim_Complaint ;
 CREATE TABLE Dim_Complaint (
     complaint_key  INT AUTO_INCREMENT PRIMARY KEY,
     complaint_type VARCHAR(255) NOT NULL,
@@ -34,7 +35,7 @@ SELECT DISTINCT complaint_type, descriptor FROM nyc_311_2024_clean;
 -- SELECT COUNT(*) AS Complaints FROM Dim_Complaint;
 
 #---------------------------------------------------------------------
-
+DROP TABLE IF EXISTS Dim_City ;
 CREATE TABLE Dim_City (
     city_key        INT AUTO_INCREMENT PRIMARY KEY,
     community_board VARCHAR(100) NOT NULL,
@@ -46,8 +47,7 @@ SELECT DISTINCT community_board, borough FROM nyc_311_2024_clean;
 -- SELECT COUNT(*) AS Cities FROM Dim_City;
 
 #---------------------------------------------------------------------
-
-DROP TABLE IF EXISTS Dim_Date;  -- بعد ما تمسحي الـ fact الأول
+DROP TABLE IF EXISTS Dim_Date;  
 
 CREATE TABLE Dim_Date (
     date_key           INT AUTO_INCREMENT PRIMARY KEY,
@@ -87,7 +87,7 @@ WHERE Created_Date IS NOT NULL
 ORDER BY Created_Date, Closed_Date, HOUR(Created_Time);
 
 #---------------------------------------------------------------------
-
+DROP TABLE IF EXISTS Dim_Location; 
 CREATE TABLE Dim_Location (
     Location_Key INT AUTO_INCREMENT PRIMARY KEY,
     location_type VARCHAR(100),

@@ -1,3 +1,4 @@
+USE nyc_311_service;
 DROP TABLE IF EXISTS Dim_Res_Category;
 
 CREATE TABLE Dim_Res_Category (
@@ -64,3 +65,5 @@ FROM (
 ) AS x;
 INSERT INTO Dim_Res_Category (Category_Key, resolution_description, category)
 VALUES (-1, 'No Resolution Text', 'No Resolution Text');
+
+SELECT * FROM nyc_311_service.dim_res_category;
