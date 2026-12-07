@@ -92,6 +92,7 @@ CREATE USER IF NOT EXISTS 'agent_ro'@'localhost' IDENTIFIED BY 'CHANGE_ME';
 When rebuilding, drop `Fact_Service_Request` before re-running the dimension scripts.
 
 ### Dashboard
+![Overview](images/1.png)
 Create `.streamlit/secrets.toml` in the folder you run the command from. Never commit it.
 ```toml
 GEMINI_API_KEY = "your-key"
