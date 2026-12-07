@@ -1,5 +1,18 @@
 # NYC 311 Service Requests Analysis (2024)
 
+
+### Team Member : 
+- Malak Mohamed - Team Leader
+- Malak Ahmed
+- Manar Esam
+- Farah Khaled
+- Marian Mohsen
+- Walaa Ismail 
+
+## Instructor
+**DR. Amal Mahmoud**
+
+## Overview :
 End-to-end analysis of **3,456,770** NYC 311 service requests: data cleaning, star-schema modeling, SQL analysis, interactive dashboards and an "Ask the Data" assistant.
 
 ## Business Problem
