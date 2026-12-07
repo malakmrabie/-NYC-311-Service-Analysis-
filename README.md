@@ -37,7 +37,7 @@ Resolution time is the **median** for closed requests with valid dates.
 5. Record due dates: they are missing in about 99% of requests, so SLA compliance cannot be measured reliably.
 
 ## Tools
-Python (pandas, Plotly, Streamlit, DuckDB) · MySQL 8 · Excel · Power BI · Gemini API
+Python (pandas, Plotly, Streamlit, DuckDB) · MySQL 8 · Excel · Power BI · Gemini API · Tableau 
 
 ## Project Structure
 | Folder | Contents |
@@ -47,6 +47,7 @@ Python (pandas, Plotly, Streamlit, DuckDB) · MySQL 8 · Excel · Power BI · Ge
 | `SQL/` | Load, cleaning, star schema, analysis queries |
 | `Excel/` | Excel analysis workbook |
 | `Power Bi/` | Power BI report (Git LFS) |
+| `Tableau/` | Tableau report |
 
 ## Data Model
 Star schema with one fact table (one row per request).
@@ -94,6 +95,7 @@ When rebuilding, drop `Fact_Service_Request` before re-running the dimension scr
 Create `.streamlit/secrets.toml` in the folder you run the command from. Never commit it.
 ```toml
 GEMINI_API_KEY = "your-key"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 [mysql]
 host = "localhost"
